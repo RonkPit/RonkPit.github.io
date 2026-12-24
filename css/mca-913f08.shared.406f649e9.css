@@ -5255,14 +5255,16 @@ html.cursor-none, html.cursor-none * {
   }
 }
 
-/* Landing page portrait: keep the whole crop visible on phones instead of clipping the top */
-@media screen and (max-width: 767px) {
-  .image-wrapper-grid.retrato {
-    height: 26rem;
-  }
+/* Portrait of him: always show the whole photo, never crop it */
+.image-wrapper-grid.retrato {
+  height: auto;
+}
 
-  .image-wrapper-grid.retrato .image-medium {
-    min-height: 0;
-    height: 100%;
-  }
+.image-wrapper-grid.retrato .image-medium {
+  object-fit: unset;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  display: block;
+  position: static;
 }
