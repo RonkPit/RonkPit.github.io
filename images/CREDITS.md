@@ -8,7 +8,7 @@ atribución obligatoria. Se registran igualmente los autores.
 |---|---|---|
 | inicio-hero-obra.jpg | Kelvin Zyteng | https://unsplash.com/photos/SmT9grOlHBw |
 | servicios-hero-acero.jpg | Saad Salim | https://unsplash.com/photos/PqRvLsjD_TU |
-| revision-urbana-hero-grua.jpg | Thomas Kinto | https://unsplash.com/photos/7EQHVeNLXJs |
+| revision-urbana-hero-lima.jpg | Marc Wieland | https://unsplash.com/photos/ieMzKs0_MbM |
 | trayectoria-formacion-planos.jpg | Jonathan Borba | https://unsplash.com/photos/rn00OVh0gEI |
 | trayectoria-experiencia-obra.jpg | Tolu Olubode | https://unsplash.com/photos/PlBsJ5MybGc |
 | trayectoria-academica-acero.jpg | Zoshua Colah | https://unsplash.com/photos/XRuBqN8o7Pg |
