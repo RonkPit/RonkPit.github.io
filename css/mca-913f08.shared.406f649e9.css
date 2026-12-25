@@ -5353,3 +5353,11 @@ html.cursor-none, html.cursor-none * {
     font-size: 16px;
   }
 }
+
+/* Footer lines up with the page content on tablets */
+@media screen and (min-width: 480px) and (max-width: 991px) {
+  .footer .padding-global {
+    padding-left: 3%;
+    padding-right: 3%;
+  }
+}

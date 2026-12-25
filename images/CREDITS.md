@@ -6,6 +6,7 @@ atribución obligatoria. Se registran igualmente los autores.
 
 | Archivo | Autor | Fuente |
 |---|---|---|
+| inicio-hero-arquitectura.jpg | Anatolii Nesterov | https://unsplash.com/photos/X4K1DvQlgPQ |
 | servicios-hero-acero.jpg | Saad Salim | https://unsplash.com/photos/PqRvLsjD_TU |
 | revision-urbana-hero-lima.jpg | Marc Wieland | https://unsplash.com/photos/ieMzKs0_MbM |
 | trayectoria-formacion-planos.jpg | Jonathan Borba | https://unsplash.com/photos/rn00OVh0gEI |
@@ -13,6 +14,5 @@ atribución obligatoria. Se registran igualmente los autores.
 | trayectoria-academica-acero.jpg | Zoshua Colah | https://unsplash.com/photos/XRuBqN8o7Pg |
 | trayectoria-puente.jpg | Chris Weiher | https://unsplash.com/photos/I-0Av9nlXeQ |
 
-`inicio-hero-arquitectura.jpg` fue proporcionada por el titular del sitio.
 `manuel-cardenas-aspajo.jpg` es el retrato del titular del sitio (fotografía propia).
 `logo-mca.svg`, `favicon-mca.png` y `background-image.svg` son recursos propios del sitio.
