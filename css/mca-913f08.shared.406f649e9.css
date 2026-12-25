@@ -3558,7 +3558,7 @@ a.button:after {
 .navbar-link-line {
   background-color: var(--off-black);
   height: 1px;
-  transform: translateX(-100%);
+  transform: translateX(-110%);
   transition: transform .3s ease;
 }
 
@@ -4132,7 +4132,7 @@ a.button:after {
 .navbar-link-line-2 {
   background-color: #333;
   height: 1px;
-  transform: translateX(-100%);
+  transform: translateX(-110%);
   transition: transform .3s ease;
 }
 
@@ -5272,5 +5272,84 @@ html.cursor-none, html.cursor-none * {
   .nav-bar-component, .nav-bar-component-2 {
     padding-left: 5%;
     padding-right: 5%;
+  }
+}
+
+
+/* Phone and tablet compatibility */
+@media screen and (max-width: 991px) {
+  /* Open menu lines up with the logo */
+  .navbar-menu, .navbar-menu-2 {
+    padding-left: 3%;
+    padding-right: 3%;
+  }
+
+  /* 16px stops iPhones zooming in when a field is tapped */
+  .form-input, .form-input.text-area {
+    font-size: 16px;
+  }
+
+  /* Larger tap areas, without moving anything */
+  .link, .footer-legal-link {
+    padding-top: .5rem;
+    padding-bottom: .5rem;
+  }
+
+  a.button, button.button, .serv-more, .footer3_social-link {
+    position: relative;
+  }
+
+  a.button:before, button.button:before, .serv-more:before, .footer3_social-link:before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    right: 0;
+    bottom: -12px;
+    left: 0;
+  }
+
+  input.button {
+    margin-top: -.75rem;
+    margin-bottom: -.75rem;
+    padding-top: .75rem;
+    padding-bottom: .75rem;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .navbar-menu, .navbar-menu-2 {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  /* Keep the landing photo landscape instead of cropping it to a tall slice */
+  .image-wrapper .image-100-w {
+    min-height: 0;
+  }
+
+  .grid-1-layout .paragraph-wrapper {
+    margin-top: 0;
+  }
+
+  .form-input {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  /* The email address has to fit on the narrowest phones */
+  .adress-wrapper .text-size-small {
+    font-size: 1rem;
+  }
+
+  .adress-wrapper {
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* Large tablets held sideways are wider than 991px but still zoom into small fields */
+@media (pointer: coarse) {
+  .form-input, .form-input.text-area {
+    font-size: 16px;
   }
 }
