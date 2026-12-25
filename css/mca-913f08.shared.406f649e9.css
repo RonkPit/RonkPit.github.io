@@ -2798,7 +2798,7 @@ a.button:after {
   height: auto;
   min-height: 4.5rem;
   max-height: 4.5rem;
-  padding-left: 0%;
+  padding-left: 5%;
   padding-right: 5%;
   display: flex;
 }
@@ -2945,10 +2945,9 @@ a.button:after {
 .grid-1-layout {
   grid-column-gap: 5rem;
   grid-row-gap: 4rem;
-  grid-template-rows: minmax(154px, .75fr) auto;
+  grid-template-rows: auto;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  grid-template-areas: "."
-                       "Area";
+  grid-template-areas: none;
   grid-auto-columns: 1fr;
   align-items: start;
   display: grid;
@@ -5066,23 +5065,15 @@ a.button:after {
 }
 
 #w-node-ccaaa9b0-db1e-9e4b-2e6a-6c38cebd53be-cebd53bb {
-  align-self: end;
-}
-
-#w-node-_6c0c5524-6b56-9aba-cd0c-6f7edee7b4e5-cebd53bb {
-  grid-area: Area;
+  align-self: center;
 }
 
 #w-node-_5c5f67ec-3cf6-5b0b-4cc5-36987455fb96-4f41995e {
-  align-self: end;
+  align-self: center;
 }
 
 #w-node-c9ee99d3-fc5f-d504-c17c-0bb8411c451b-4f41995e, #w-node-_7e8e447b-0bdc-1eda-a026-6f7ffd69898b-4f41995e {
   align-self: start;
-}
-
-#w-node-_7e8e447b-0bdc-1eda-a026-6f7ffd69898e-4f41995e {
-  grid-area: Area-2;
 }
 
 #w-node-d908e627-bb0f-44f3-7a57-17225bc97524-4f41995e {
@@ -5269,16 +5260,16 @@ html.cursor-none, html.cursor-none * {
   position: static;
 }
 
-/* Landing navbar: keep logo and menu flush with the section content at every breakpoint */
+/* Navbars: keep logo and menu flush with the section content at every breakpoint */
 @media screen and (max-width: 991px) {
-  .nav-bar-component-2 {
+  .nav-bar-component, .nav-bar-component-2 {
     padding-left: 3%;
     padding-right: 3%;
   }
 }
 
 @media screen and (max-width: 479px) {
-  .nav-bar-component-2 {
+  .nav-bar-component, .nav-bar-component-2 {
     padding-left: 5%;
     padding-right: 5%;
   }
