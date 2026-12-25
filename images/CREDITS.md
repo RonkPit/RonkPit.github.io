@@ -6,7 +6,7 @@ atribución obligatoria. Se registran igualmente los autores.
 
 | Archivo | Autor | Fuente |
 |---|---|---|
-| inicio-hero-arquitectura.jpg | Anatolii Nesterov | https://unsplash.com/photos/X4K1DvQlgPQ |
+| inicio-hero-cristal.jpg | Redd Francisco | https://unsplash.com/photos/vUwJ8uu_C1M |
 | servicios-hero-acero.jpg | Saad Salim | https://unsplash.com/photos/PqRvLsjD_TU |
 | revision-urbana-hero-lima.jpg | Marc Wieland | https://unsplash.com/photos/ieMzKs0_MbM |
 | trayectoria-formacion-planos.jpg | Jonathan Borba | https://unsplash.com/photos/rn00OVh0gEI |
