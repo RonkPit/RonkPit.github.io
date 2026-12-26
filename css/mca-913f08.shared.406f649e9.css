@@ -5408,8 +5408,18 @@ html.js .reveal-el.is-revealed {
   }
 }
 
+/* Footer button for people who would like a similar website: opens like a portal */
+@property --giro {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
 
-/* Footer button for people who would like a similar website */
+/* The glow may reach past the container edge */
+.footer .container {
+  overflow: visible;
+}
+
 .diseno-web-fila {
   display: flex;
   justify-content: center;
@@ -5418,12 +5428,8 @@ html.js .reveal-el.is-revealed {
 
 .diseno-web {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: .7rem;
-  overflow: hidden;
   isolation: isolate;
-  padding: .8rem 1.5rem;
+  padding: .8rem 1.75rem;
   border: 1px solid var(--off-black);
   border-radius: 100px;
   background: transparent;
@@ -5431,99 +5437,133 @@ html.js .reveal-el.is-revealed {
   font-size: .875rem;
   line-height: 1.4;
   cursor: pointer;
-  transition: color .45s, transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s;
+  transition: color .3s .1s, transform .6s cubic-bezier(.2, .8, .2, 1);
 }
 
 .diseno-web[hidden] {
   display: none;
 }
 
-.diseno-web::before {
+/* Light circling the rim, sharp (before) and blurred (after) */
+.diseno-web::before, .diseno-web::after {
   content: "";
   position: absolute;
-  z-index: -1;
-  top: 50%;
-  left: 50%;
-  width: 110%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--off-black);
-  transform: translate(-50%, -50%) scale(0);
-  transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+  z-index: -2;
+  inset: -4px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--giro), #111, #999 12%, #fff 20%, #555 30%, #111 50%, #999 62%, #fff 70%, #555 80%, #111);
+  opacity: 0;
+  transition: opacity .4s;
 }
 
 .diseno-web::after {
-  content: "";
+  z-index: -3;
+  inset: -9px;
+  filter: blur(9px);
+}
+
+.diseno-web-portal {
   position: absolute;
   z-index: -1;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 45%;
-  background: linear-gradient(100deg, transparent, #fff, transparent);
-  transform: translateX(-110%);
-}
-
-.diseno-web.visto::after {
-  animation: diseno-destello 1.3s .4s ease-out;
-}
-
-.diseno-web-icono {
-  position: relative;
-  flex: none;
-  width: 20px;
-  height: 20px;
+  inset: -1px;
   overflow: hidden;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at center, #000 25%, #1c1c1c 65%, #3d3d3d);
+  clip-path: ellipse(0% 0% at 50% 50%);
+  transition: clip-path .55s cubic-bezier(.3, .9, .3, 1);
 }
 
-.diseno-web-icono svg {
+/* Rings racing into the tunnel */
+.diseno-web-portal i {
   position: absolute;
-  top: 0;
-  left: 0;
-  transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+  inset: -6px;
+  border: 1.5px solid #fff;
+  border-radius: 100px;
+  opacity: 0;
 }
 
-.diseno-web-icono svg + svg {
-  transform: translate(-110%, 110%);
+.diseno-web-texto {
+  display: inline-block;
 }
 
 .diseno-web:focus-visible {
   outline: 2px solid var(--off-black);
-  outline-offset: 3px;
+  outline-offset: 8px;
 }
 
-@media (hover: hover) {
-  .diseno-web:hover {
-    color: var(--white);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 26px -10px #0006;
-  }
+.diseno-web.abierto {
+  color: var(--white);
+  transform: scale(1.05);
+  animation: diseno-giro 2.4s linear infinite;
+}
 
-  .diseno-web:hover::before {
-    transform: translate(-50%, -50%) scale(1);
-  }
+.diseno-web.abierto::before {
+  opacity: 1;
+}
 
-  .diseno-web:hover .diseno-web-icono svg {
-    transform: translate(110%, -110%);
-  }
+.diseno-web.abierto::after {
+  opacity: .5;
+}
 
-  .diseno-web:hover .diseno-web-icono svg + svg {
-    transform: none;
-  }
+.diseno-web.abierto .diseno-web-portal {
+  clip-path: ellipse(72% 72% at 50% 50%);
+}
+
+.diseno-web.abierto .diseno-web-portal i {
+  animation: diseno-tunel 2s linear infinite;
+}
+
+.diseno-web.abierto .diseno-web-portal i:nth-child(2) {
+  animation-delay: -.5s;
+}
+
+.diseno-web.abierto .diseno-web-portal i:nth-child(3) {
+  animation-delay: -1s;
+}
+
+.diseno-web.abierto .diseno-web-portal i:nth-child(4) {
+  animation-delay: -1.5s;
+}
+
+.diseno-web.abierto .diseno-web-texto {
+  animation: diseno-texto .75s cubic-bezier(.4, 0, .2, 1);
 }
 
 .diseno-web:active {
-  color: var(--white);
-  transform: scale(.97);
+  transform: scale(.96);
 }
 
-.diseno-web:active::before {
-  transform: translate(-50%, -50%) scale(1);
-}
-
-@keyframes diseno-destello {
+@keyframes diseno-giro {
   to {
-    transform: translateX(330%);
+    --giro: 360deg;
+  }
+}
+
+@keyframes diseno-tunel {
+  0% {
+    opacity: .75;
+    transform: scale(1);
+  }
+
+  60% {
+    opacity: .22;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(.1);
+  }
+}
+
+@keyframes diseno-texto {
+  35% {
+    opacity: 0;
+    transform: scale(.2);
+  }
+
+  45% {
+    opacity: 0;
+    transform: scale(.2);
   }
 }
 
@@ -5535,12 +5575,9 @@ html.js .reveal-el.is-revealed {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .diseno-web, .diseno-web::before, .diseno-web-icono svg {
-    transition: none;
-  }
-
-  .diseno-web.visto::after {
-    animation: none;
+  .diseno-web, .diseno-web *, .diseno-web::before, .diseno-web::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
