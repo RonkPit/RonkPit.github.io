@@ -5408,14 +5408,7 @@ html.js .reveal-el.is-revealed {
   }
 }
 
-/* Footer button for people who would like a similar website: opens like a portal */
-@property --giro {
-  syntax: "<angle>";
-  inherits: true;
-  initial-value: 0deg;
-}
-
-/* The glow may reach past the container edge */
+/* Footer button for web design enquiries: small dots drift into its middle on hover */
 .footer .container {
   overflow: visible;
 }
@@ -5437,133 +5430,63 @@ html.js .reveal-el.is-revealed {
   font-size: .875rem;
   line-height: 1.4;
   cursor: pointer;
-  transition: color .3s .1s, transform .6s cubic-bezier(.2, .8, .2, 1);
 }
 
 .diseno-web[hidden] {
   display: none;
 }
 
-/* Light circling the rim, sharp (before) and blurred (after) */
-.diseno-web::before, .diseno-web::after {
-  content: "";
-  position: absolute;
-  z-index: -2;
-  inset: -4px;
-  border-radius: inherit;
-  background: conic-gradient(from var(--giro), #111, #999 12%, #fff 20%, #555 30%, #111 50%, #999 62%, #fff 70%, #555 80%, #111);
-  opacity: 0;
-  transition: opacity .4s;
-}
-
-.diseno-web::after {
-  z-index: -3;
-  inset: -9px;
-  filter: blur(9px);
-}
-
-.diseno-web-portal {
-  position: absolute;
-  z-index: -1;
-  inset: -1px;
-  overflow: hidden;
-  border-radius: inherit;
-  background: radial-gradient(ellipse at center, #000 25%, #1c1c1c 65%, #3d3d3d);
-  clip-path: ellipse(0% 0% at 50% 50%);
-  transition: clip-path .55s cubic-bezier(.3, .9, .3, 1);
-}
-
-/* Rings racing into the tunnel */
-.diseno-web-portal i {
-  position: absolute;
-  inset: -6px;
-  border: 1.5px solid #fff;
-  border-radius: 100px;
-  opacity: 0;
-}
-
-.diseno-web-texto {
-  display: inline-block;
-}
-
 .diseno-web:focus-visible {
   outline: 2px solid var(--off-black);
-  outline-offset: 8px;
+  outline-offset: 4px;
 }
 
-.diseno-web.abierto {
-  color: var(--white);
-  transform: scale(1.05);
-  animation: diseno-giro 2.4s linear infinite;
+.diseno-web-puntos {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .8s;
 }
 
-.diseno-web.abierto::before {
+.diseno-web.abierto .diseno-web-puntos {
   opacity: 1;
 }
 
-.diseno-web.abierto::after {
-  opacity: .5;
+.diseno-web-puntos i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: var(--off-black);
+  opacity: 0;
+  animation: diseno-punto 5s cubic-bezier(.45, .05, .75, .6) infinite paused;
 }
 
-.diseno-web.abierto .diseno-web-portal {
-  clip-path: ellipse(72% 72% at 50% 50%);
+.diseno-web.abierto .diseno-web-puntos i {
+  animation-play-state: running;
 }
 
-.diseno-web.abierto .diseno-web-portal i {
-  animation: diseno-tunel 2s linear infinite;
-}
-
-.diseno-web.abierto .diseno-web-portal i:nth-child(2) {
-  animation-delay: -.5s;
-}
-
-.diseno-web.abierto .diseno-web-portal i:nth-child(3) {
-  animation-delay: -1s;
-}
-
-.diseno-web.abierto .diseno-web-portal i:nth-child(4) {
-  animation-delay: -1.5s;
-}
-
-.diseno-web.abierto .diseno-web-texto {
-  animation: diseno-texto .75s cubic-bezier(.4, 0, .2, 1);
-}
-
-.diseno-web:active {
-  transform: scale(.96);
-}
-
-@keyframes diseno-giro {
-  to {
-    --giro: 360deg;
-  }
-}
-
-@keyframes diseno-tunel {
+@keyframes diseno-punto {
   0% {
-    opacity: .75;
-    transform: scale(1);
+    opacity: 0;
+    transform: translate(var(--x), var(--y));
   }
 
-  60% {
-    opacity: .22;
+  20% {
+    opacity: .7;
+  }
+
+  75% {
+    opacity: .45;
   }
 
   100% {
     opacity: 0;
-    transform: scale(.1);
-  }
-}
-
-@keyframes diseno-texto {
-  35% {
-    opacity: 0;
-    transform: scale(.2);
-  }
-
-  45% {
-    opacity: 0;
-    transform: scale(.2);
+    transform: translate(0, 0) scale(.3);
   }
 }
 
@@ -5575,9 +5498,12 @@ html.js .reveal-el.is-revealed {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .diseno-web, .diseno-web *, .diseno-web::before, .diseno-web::after {
-    animation: none !important;
-    transition: none !important;
+  .diseno-web-puntos {
+    display: none;
+  }
+
+  .diseno-web.abierto {
+    background: #0000000d;
   }
 }
 
