@@ -16,4 +16,3 @@ atribución obligatoria. Se registran igualmente los autores.
 - `trayectoria-formacion-cimentacion.jpg`: extracto de un plano estructural elaborado por el titular del sitio.
 - `inicio-fachada.jpg`, `previa-inicio.jpg` y la animación `js/fachada-3d.js`: creadas para este sitio.
 - `logo-mca.svg` y `favicon-mca.png`: recursos propios del sitio.
-- `aviso-libro-de-reclamaciones.jpg`: aviso oficial para portales web, Anexo III del Reglamento del Libro de Reclamaciones (D.S. 011-2011-PCM, modificado por D.S. 006-2014-PCM).
