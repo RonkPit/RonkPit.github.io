@@ -16,3 +16,4 @@ atribución obligatoria. Se registran igualmente los autores.
 - `trayectoria-formacion-cimentacion.jpg`: extracto de un plano estructural elaborado por el titular del sitio.
 - `inicio-fachada.jpg`, `previa-inicio.jpg` y la animación `js/fachada-3d.js`: creadas para este sitio.
 - `logo-mca.svg` y `favicon-mca.png`: recursos propios del sitio.
+- `whatsapp-negro.svg`: logotipo oficial de WhatsApp en negro, sin modificar, del [paquete de marca de WhatsApp](https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/). Marca de WhatsApp LLC.
