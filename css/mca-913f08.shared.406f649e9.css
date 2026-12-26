@@ -5407,3 +5407,145 @@ html.js .reveal-el.is-revealed {
     max-width: none;
   }
 }
+
+
+/* Footer button for people who would like a similar website */
+.diseno-web-fila {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+.diseno-web {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  overflow: hidden;
+  isolation: isolate;
+  padding: .8rem 1.5rem;
+  border: 1px solid var(--off-black);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--off-black);
+  font-size: .875rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color .45s, transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s;
+}
+
+.diseno-web[hidden] {
+  display: none;
+}
+
+.diseno-web::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 110%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--off-black);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.diseno-web::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, #fff, transparent);
+  transform: translateX(-110%);
+}
+
+.diseno-web.visto::after {
+  animation: diseno-destello 1.3s .4s ease-out;
+}
+
+.diseno-web-icono {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  overflow: hidden;
+}
+
+.diseno-web-icono svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+}
+
+.diseno-web-icono svg + svg {
+  transform: translate(-110%, 110%);
+}
+
+.diseno-web:focus-visible {
+  outline: 2px solid var(--off-black);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .diseno-web:hover {
+    color: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px -10px #0006;
+  }
+
+  .diseno-web:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .diseno-web:hover .diseno-web-icono svg {
+    transform: translate(110%, -110%);
+  }
+
+  .diseno-web:hover .diseno-web-icono svg + svg {
+    transform: none;
+  }
+}
+
+.diseno-web:active {
+  color: var(--white);
+  transform: scale(.97);
+}
+
+.diseno-web:active::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+@keyframes diseno-destello {
+  to {
+    transform: translateX(330%);
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .diseno-web-fila {
+    justify-content: flex-start;
+    margin-top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diseno-web, .diseno-web::before, .diseno-web-icono svg {
+    transition: none;
+  }
+
+  .diseno-web.visto::after {
+    animation: none;
+  }
+}
+
+@media print {
+  .diseno-web-fila {
+    display: none;
+  }
+}
