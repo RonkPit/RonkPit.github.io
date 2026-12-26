@@ -51,6 +51,13 @@
     if (started) activate();
   });
 
+  /* Dentro de un mapa incrustado se usa el cursor normal */
+  document.addEventListener('mouseover', function (e) {
+    if (!started) return;
+    if (e.target.tagName === 'IFRAME') deactivate();
+    else if (!dot.classList.contains('is-active')) activate();
+  });
+
   document.addEventListener('mousedown', function (e) {
     ensureStarted(e.clientX, e.clientY);
     savePos(e.clientX, e.clientY);
