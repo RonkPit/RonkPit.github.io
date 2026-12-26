@@ -1,7 +1,7 @@
 /* Libro de Reclamaciones: valida, envía y muestra la Hoja de Reclamación.
    El número, la fecha y la hora los asigna el servidor (Google Apps Script). */
 (function () {
-  var SERVICIO = 'URL_DEL_SERVICIO';
+  var SERVICIO = 'https://script.google.com/macros/s/AKfycby4ephAmiGEp6I8bd_h_pTOhXVNczWvSkjVECvC3D8wEoDBtCk-mcjQQlU4SNFiAmgbXg/exec';
   var MAX_ARCHIVOS = 5, MAX_BYTES = 10 * 1024 * 1024;
   var EXTENSIONES = /\.(pdf|jpe?g|png|webp|heic|heif|docx?)$/i;
 
