@@ -5408,7 +5408,7 @@ html.js .reveal-el.is-revealed {
   }
 }
 
-/* Footer button for web design enquiries: small dots drift into its middle on hover */
+/* Footer button for web design enquiries: opens softly like a portal on hover */
 .footer .container {
   overflow: visible;
 }
@@ -5441,52 +5441,58 @@ html.js .reveal-el.is-revealed {
   outline-offset: 4px;
 }
 
-.diseno-web-puntos {
+.diseno-web-portal {
   position: absolute;
   z-index: -1;
-  top: 50%;
-  left: 50%;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at center, #0000002e, #00000014 55%, #00000005);
+  clip-path: ellipse(0% 0% at 50% 50%);
   opacity: 0;
   pointer-events: none;
-  transition: opacity .8s;
+  transition: clip-path 1s cubic-bezier(.3, .7, .3, 1), opacity .6s;
 }
 
-.diseno-web.abierto .diseno-web-puntos {
+.diseno-web.abierto .diseno-web-portal {
+  clip-path: ellipse(72% 72% at 50% 50%);
   opacity: 1;
 }
 
-.diseno-web-puntos i {
+.diseno-web-portal i {
   position: absolute;
-  width: 4px;
-  height: 4px;
-  margin: -2px 0 0 -2px;
-  border-radius: 50%;
-  background: var(--off-black);
+  inset: 0;
+  border: 1px solid var(--off-black);
+  border-radius: 100px;
   opacity: 0;
-  animation: diseno-punto 5s cubic-bezier(.45, .05, .75, .6) infinite paused;
+  animation: diseno-tunel 6s linear infinite paused;
 }
 
-.diseno-web.abierto .diseno-web-puntos i {
+.diseno-web-portal i:nth-child(2) {
+  animation-delay: -2s;
+}
+
+.diseno-web-portal i:nth-child(3) {
+  animation-delay: -4s;
+}
+
+.diseno-web.abierto .diseno-web-portal i {
   animation-play-state: running;
 }
 
-@keyframes diseno-punto {
+@keyframes diseno-tunel {
   0% {
     opacity: 0;
-    transform: translate(var(--x), var(--y));
+    transform: scale(1);
   }
 
-  20% {
-    opacity: .7;
-  }
-
-  75% {
-    opacity: .45;
+  25% {
+    opacity: .28;
   }
 
   100% {
     opacity: 0;
-    transform: translate(0, 0) scale(.3);
+    transform: scale(.15);
   }
 }
 
@@ -5498,12 +5504,12 @@ html.js .reveal-el.is-revealed {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .diseno-web-puntos {
-    display: none;
+  .diseno-web-portal {
+    transition: none;
   }
 
-  .diseno-web.abierto {
-    background: #0000000d;
+  .diseno-web-portal i {
+    display: none;
   }
 }
 
