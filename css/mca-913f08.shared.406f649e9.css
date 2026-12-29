@@ -5527,6 +5527,7 @@ html.js .reveal-el.is-revealed {
 }
 
 .ru-cta-text {
+  text-wrap: balance;
   font-size: 1.3rem;
   font-weight: 300;
   color: var(--off-black);
