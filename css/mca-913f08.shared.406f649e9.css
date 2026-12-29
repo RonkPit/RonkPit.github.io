@@ -5518,3 +5518,17 @@ html.js .reveal-el.is-revealed {
     display: none;
   }
 }
+
+/* Call to action above the footer */
+.ru-cta {
+  background: var(--grey);
+  padding: 3.5rem 0;
+  text-align: center;
+}
+
+.ru-cta-text {
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: var(--off-black);
+  margin: 0 0 1.5rem;
+}
